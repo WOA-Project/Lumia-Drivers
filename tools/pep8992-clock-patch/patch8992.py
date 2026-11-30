@@ -15,11 +15,20 @@ What it changes (all in the "chip version >= 1.0" path the 2021 patches already 
   6. The A57 thermal cap (960 MHz while the A57 sensors are above 90 C) is released again
      when they cool below 80 C (see below).
   7. The A57 performance domain reports its 2 members instead of the 8994's 4 (see below).
+  8. The CPR fuse maps, adjustment rows and speed-bin fuse fields are replaced by the
+     ones from the 32-bit 8992 driver (see below).
+  9. The CPR voltage-change hooks are called only for voltage domains whose rail runs
+     CPR (see below).
+ 10. A rail that runs CPR keeps its CPR interrupt, so the closed loop works (see below).
 
-The input is the release binary (git HEAD), not an already patched one. The output keeps
-the old signature bytes, which no longer match: sign it afterwards.
+CPR runs only on rails enabled in HKLM\\SYSTEM\\CurrentControlSet\\Services\\qcpep\\
+Parameters\\CprFlags (bit 0 of nibble 0 = A53/APC0, of nibble 1 = A57/APC1; the INF sets 0).
+
+The input is the release binary (git history before the clock patch), not an already
+patched one. The output keeps the old signature bytes, which no longer match: sign it
+afterwards.
 """
-import struct, sys
+import hashlib, struct, sys
 
 A64_IN, A32_IN, OUT = sys.argv[1:4]
 a64 = bytearray(open(A64_IN, 'rb').read())
@@ -268,7 +277,47 @@ patch_code(0x14000760c,
             0x4b0a0508,                    # sub  w8, w8, w10, lsl #1
             0xb9000528))                   # str  w8, [x9, #4]        ; DomainMembers
 
-# ---- 5. base relocations (runs last, so it also covers 6 and 7) -------------------
+# ---- 8. CPR data ------------------------------------------------------------------------
+# The CPR (core power reduction) module is the same Qualcomm code in both builds. It decodes
+# each rail's target quotients and ring oscillator selects from the fuses through a per-rail
+# fuse map, and applies adjustment rows keyed by speed bin, CPR revision and RO select. Here
+# those tables are the 8994 ones, which read the wrong fuse positions on an 8992. They hold
+# no pointers and no base relocations, so the 8992 tables are copied byte for byte.
+CPR_DATA = [  # (arm64 va, size, arm32 va, sha256 prefix of the 8994 bytes, of the 8992 bytes, what)
+    (0x14016fd40, 0x294, 0x4feae0, '37bbdec02cb7239e', 'c0d4cbd4de6b20ed', 'A53 (APC0) fuse map'),
+    (0x14016ebc0, 0x294, 0x4fe348, '38ff7862db5efec2', 'f2484dc78db1d4f4', 'A57 (APC1) fuse map'),
+    (0x140170010, 0x4c0, 0x4fed78, 'a268208db3e5cc07', 'af6f5a88d98353c9', 'A53 chip-v1 adjustment rows'),
+    (0x14016f880, 0x4c0, 0x4fe620, '4703a0b6e0432cf7', '46936fef16a5f8b0', 'A57 chip-v1 adjustment rows'),
+    (0x140170548, 0x050, 0x4ff2b0, '8f62f8e1f465f415', '0655ac940f88fe32', 'speedBin0/speedBin1 fuse fields'),
+]
+for va, size, src, h64, h32, what in CPR_DATA:
+    old, new = bytes(a64[o64(va):o64(va) + size]), a32[o32(src):o32(src) + size]
+    assert hashlib.sha256(old).hexdigest().startswith(h64), f'{what}: unexpected arm64 bytes at {va:#x}'
+    assert hashlib.sha256(new).hexdigest().startswith(h32), f'{what}: unexpected arm32 bytes at {src:#x}'
+    w64(va, new)
+
+# ---- 9. CPR hooks only for domains with CPR -----------------------------------------------
+# The APC rail code (FUN_140079fe0) calls the CPR hooks (pre-change, corner change,
+# post-change) that a rail's CPR init installs once in the shared clock context, and passes
+# the voltage domain's own CPR context and client. Its gates test the address of the
+# domain's client array (add x8, x19, #0x70: never NULL) instead of the context, so with CPR
+# on the A57 only, the first A53/CCI voltage change calls the pre-change hook with a NULL
+# context: CORE_VERIFY, bug check 0x14B at boot. Each gate now loads the domain's context
+# (ldr x8, [x19, #0x68], the value the call passes in x0); x8 is rewritten right after.
+for va in (0x14007a0ac, 0x14007a0d8, 0x14007a260):
+    patch_code(va, (0x9101c268,), (0xf9403668,))
+
+# ---- 10. CPR interrupt kept on rails with CPR ---------------------------------------------
+# FUN_1400d41f8 creates one KMDF interrupt per rail for the RBCPR controller (its DPC queues
+# the closed-loop work item) and, when CprFlags is not 0, calls WdfFunctions + 0x498 on the
+# interrupts of the rails whose CPR bit is set. The 2020 binary had cbnz w10 there (never
+# taken); the 2021-08-23 patch made it cbz w10, so enabling CPR on a rail left that rail's
+# interrupt unconnected and the voltages stayed at their open-loop values. Inverting the
+# per-rail bit test moves the call to the rails without CPR (whose DPC would assert on the
+# missing work item) and keeps the interrupts of the CPR rails. CprFlags = 0 is unchanged.
+patch_code(0x1400d42e8, (0x340000e9,), (0x350000e9,))     # cbz w9 -> cbnz w9
+
+# ---- 5. base relocations (runs last, so it also covers 6 to 10) ---------------------------
 # The tables hold absolute pointers to PLL configs, and the kernel always relocates
 # drivers. Every 8-byte slot changed above must have a DIR64 relocation entry exactly
 # when it now holds an in-image address: entries for slots that no longer hold a pointer
@@ -322,3 +371,4 @@ print(f"CCI voltage table @ {cci_volt_va:#x}, A53 PVS table @ {a53_pvs_va:#x}")
 print(f"code patches: {len(code)} instructions")
 print(f"A53 DCVS targets: {struct.unpack_from('<2I', a64, o64(A53_DCVS_TARGETS_V1))} MHz")
 print(f"relocations: {len(stale)} entries made no-ops, {len(missing)} new pointer entries")
+print(f"CPR: {len(CPR_DATA)} data ranges from the 32-bit driver, hooks gated per domain, interrupts kept on CPR rails")
