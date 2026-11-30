@@ -22,7 +22,9 @@ What it changes (all in the "chip version >= 1.0" path the 2021 patches already 
  10. A rail that runs CPR keeps its CPR interrupt, so the closed loop works (see below).
 
 CPR runs only on rails enabled in HKLM\\SYSTEM\\CurrentControlSet\\Services\\qcpep\\
-Parameters\\CprFlags (bit 0 of nibble 0 = A53/APC0, of nibble 1 = A57/APC1; the INF sets 0).
+Parameters\\CprFlags (bit 0 of nibble 0 = A53/APC0, of nibble 1 = A57/APC1). QCPEP8992.inf
+sets 0x11 for arm64, so both clusters run CPR; the 32-bit driver keeps 0, which it reads
+as CPR on.
 
 The input is the release binary (git history before the clock patch), not an already
 patched one. The output keeps the old signature bytes, which no longer match: sign it
