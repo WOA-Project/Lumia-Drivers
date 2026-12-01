@@ -20,6 +20,7 @@ What it changes (all in the "chip version >= 1.0" path the 2021 patches already 
   9. The CPR voltage-change hooks are called only for voltage domains whose rail runs
      CPR (see below).
  10. A rail that runs CPR keeps its CPR interrupt, so the closed loop works (see below).
+ 11. The battery current limit (BCL) no longer idles the A57s from boot (see below).
 
 CPR runs only on rails enabled in HKLM\\SYSTEM\\CurrentControlSet\\Services\\qcpep\\
 Parameters\\CprFlags (bit 0 of nibble 0 = A53/APC0, of nibble 1 = A57/APC1). QCPEP8992.inf
@@ -319,7 +320,19 @@ for va in (0x14007a0ac, 0x14007a0d8, 0x14007a260):
 # missing work item) and keeps the interrupts of the CPR rails. CprFlags = 0 is unchanged.
 patch_code(0x1400d42e8, (0x340000e9,), (0x350000e9,))     # cbz w9 -> cbnz w9
 
-# ---- 5. base relocations (runs last, so it also covers 6 to 10) ---------------------------
+# ---- 11. BCL core idling starts released ----------------------------------------------------
+# DAT_14011d94e is the PEP's battery current limit (BCL) state, 1 in the image. When the BCL
+# device (ACPI\VEN_QCOM&DEV_2486) is created, FUN_14006b9f0 is called with it. With 1 it
+# evaluates the ACPI method NPUR, which writes \_SB.AGR0._PUR (the Processor Aggregator), and
+# acpipagr asks the kernel to idle as many cores as cluster 1 has (2). The kernel turns that
+# into its logical processor idling cap, so at most 4 cores are ever unparked and the A53s
+# take them all: the A57s never ran. The state is re-evaluated only in the BCL interrupt
+# handler, so with no battery event the limit lasted the whole boot. Starting at 0 releases it
+# at device creation; real BCL threshold events still set it.
+assert a64[o64(0x14011d94e)] == 1, 'BCL state byte'
+w64(0x14011d94e, b'\0')
+
+# ---- 5. base relocations (runs last, so it also covers 6 to 11) ---------------------------
 # The tables hold absolute pointers to PLL configs, and the kernel always relocates
 # drivers. Every 8-byte slot changed above must have a DIR64 relocation entry exactly
 # when it now holds an in-image address: entries for slots that no longer hold a pointer

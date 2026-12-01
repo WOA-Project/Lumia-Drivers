@@ -48,6 +48,7 @@ CPR=((0x14016fd40,0x294,0x4feae0),(0x14016ebc0,0x294,0x4fe348),(0x140170010,0x4c
 for va,size,src in CPR: chk(n[f64(va):f64(va)+size]==a[f32(src):f32(src)+size],f"CPR data at {va:#x}")
 chk(all(U(n,f64(va),1)==(0xf9403668,) for va in (0x14007a0ac,0x14007a0d8,0x14007a260)),"CPR hook gates")
 chk(U(n,f64(0x1400d42e8),1)==(0x350000e9,),"CPR interrupt on CPR rails")
+chk(n[f64(0x14011d94e)]==0 and o[f64(0x14011d94e)]==1,"BCL state starts released")
 # base relocations: a changed 8-byte slot has a DIR64 entry exactly when it holds an in-image address
 pe=struct.unpack_from('<I',n,0x3c)[0]; op=pe+0x18; osz=struct.unpack_from('<H',n,pe+0x14)[0]
 img=struct.unpack_from('<Q',n,op+0x18)[0]; isz=struct.unpack_from('<I',n,op+0x38)[0]
@@ -70,7 +71,7 @@ allowed=[(0x140127400,0x1401274a8),(0x1401274e0,0x140127588),(0x1401276c0,0x1401
          (0x1401290d0,0x14012923c),(0x140129240,0x140129640),(0x140129940,0x140129cf0),(0x140129de0,0x14012a0a0),(0x14012a280,0x14012a720),
          (0x140075b80,0x140075d5c),(0x140075ff0,0x14007602c),(0x14011a674,0x14011a678),
          (0x140038cec,0x140038d44),(0x14000760c,0x14000761c),
-         *((va,va+size) for va,size,_ in CPR),(0x14007a0ac,0x14007a0b0),(0x14007a0d8,0x14007a0dc),(0x14007a260,0x14007a264),(0x1400d42e8,0x1400d42ec)]
+         *((va,va+size) for va,size,_ in CPR),(0x14007a0ac,0x14007a0b0),(0x14007a0d8,0x14007a0dc),(0x14007a260,0x14007a264),(0x1400d42e8,0x1400d42ec),(0x14011d94e,0x14011d94f)]
 ranges=[(f64(s),f64(e)) for s,e in allowed]+[relsec]
 pe=struct.unpack_from('<I',o,0x3c)[0]; cs=pe+0x58
 bad=[i for i in range(len(o)) if o[i]!=n[i] and not any(s<=i<e for s,e in ranges) and not cs<=i<cs+4]
