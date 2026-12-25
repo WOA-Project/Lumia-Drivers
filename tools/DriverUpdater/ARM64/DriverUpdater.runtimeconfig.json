@@ -4,11 +4,11 @@
     "includedFrameworks": [
       {
         "name": "Microsoft.NETCore.App",
-        "version": "8.0.10"
+        "version": "8.0.34"
       },
       {
         "name": "Microsoft.WindowsDesktop.App",
-        "version": "8.0.10"
+        "version": "8.0.34"
       }
     ],
     "configProperties": {
