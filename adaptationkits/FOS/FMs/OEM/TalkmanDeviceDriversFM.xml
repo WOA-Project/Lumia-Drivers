@@ -44,6 +44,7 @@
       <DriverPackageFile Path="$(mspackageroot)\MMO\Talkman\$(cputype)\$(buildtype)\Drivers\OEM.SOC_QC899X.MMO\Source\Drivers\Audio\ATTS" Name="attsdriver.inf" />
       <DriverPackageFile Path="$(mspackageroot)\MMO\Talkman\$(cputype)\$(buildtype)\Drivers\OEM.SOC_QC899X.MMO\Source\Drivers\Audio\Visa" Name="VisaST.inf" />
       <DriverPackageFile Path="$(mspackageroot)\MMO\Talkman\$(cputype)\$(buildtype)\Drivers\OEM.SOC_QC899X.MMO\Source\Drivers\Battery\Origa2Auth" Name="Origa2Auth.inf" />
+      <DriverPackageFile Path="$(mspackageroot)\MMO\Talkman\$(cputype)\$(buildtype)\Drivers\OEM.SOC_QC899X.MMO\Source\Drivers\GPIO" Name="enogpio-driver.inf" />
       <DriverPackageFile Path="$(mspackageroot)\MMO\Talkman\$(cputype)\$(buildtype)\Drivers\OEM.SOC_QC899X.MMO\Source\Drivers\GPS" Name="ngp_drv.inf" />
       <DriverPackageFile Path="$(mspackageroot)\MMO\Talkman\$(cputype)\$(buildtype)\Drivers\OEM.SOC_QC899X.MMO\Source\Drivers\NFC" Name="NXPPN547.inf" />
       <DriverPackageFile Path="$(mspackageroot)\MMO\Talkman\$(cputype)\$(buildtype)\Drivers\OEM.SOC_QC899X.MMO\Source\Drivers\Null" Name="LumiaNull.inf" />
@@ -61,13 +62,14 @@
       <DriverPackageFile Path="$(mspackageroot)\MMO\Talkman\$(cputype)\$(buildtype)\Drivers\OEM.SOC_QC899X.MMO\Source\Libraries" Name="apperso.inf" />
       <DriverPackageFile Path="$(mspackageroot)\MMO\Talkman\$(cputype)\$(buildtype)\Drivers\OEM.SOC_QC899X.MMO\Source\Libraries" Name="mmomssextension8994.inf" />
       <DriverPackageFile Path="$(mspackageroot)\MMO\Talkman\$(cputype)\$(buildtype)\Drivers\OEM.SOC_QC899X.MMO\Source\Libraries" Name="npetsec.inf" />
-      <DriverPackageFile Path="$(mspackageroot)\MMO\Talkman\$(cputype)\$(buildtype)\Drivers\OEM.SOC_QC899X.MMO\Source\Libraries" Name="RilServiceActivation.inf" />
+      <DriverPackageFile Path="$(mspackageroot)\MMO\Talkman\$(cputype)\$(buildtype)\Drivers\OEM.SOC_QC899X.MMO\Source\Libraries" Name="wlan_ihv.inf" />
       <DriverPackageFile Path="$(mspackageroot)\MMO\Talkman\$(cputype)\$(buildtype)\Drivers\OEM.SOC_QC899X.MMO\Source\Services\GPS" Name="ngp_svc.inf" />
       <DriverPackageFile Path="$(mspackageroot)\MMO\Talkman\$(cputype)\$(buildtype)\Drivers\OEM.SOC_QC899X.MMO\Source\Services\NCSd" Name="NcsdSvc.inf" />
       <DriverPackageFile Path="$(mspackageroot)\MMO\Talkman\$(cputype)\$(buildtype)\Drivers\OEM.SOC_QC899X.MMO\Source\Services\Nlpm" Name="NlpmService.inf" />
       <DriverPackageFile Path="$(mspackageroot)\MMO\Talkman\$(cputype)\$(buildtype)\Drivers\OEM.SOC_QC899X.MMO\Source\Services\Nlpm" Name="oempanelextension.inf" />
       <DriverPackageFile Path="$(mspackageroot)\MMO\Talkman\$(cputype)\$(buildtype)\Drivers\OEM.SOC_QC899X.MMO\Source\Settings" Name="disablehiberboot.inf" />
       <DriverPackageFile Path="$(mspackageroot)\MMO\Talkman\$(cputype)\$(buildtype)\Drivers\OEM.SOC_QC899X.MMO\Source\Settings" Name="disablereservedstorage.inf" />
+      <DriverPackageFile Path="$(mspackageroot)\MMO\Talkman\$(cputype)\$(buildtype)\Drivers\OEM.SOC_QC899X.MMO\Source\Settings" Name="functionoverrides.inf" />
       <DriverPackageFile Path="$(mspackageroot)\MMO\Talkman\$(cputype)\$(buildtype)\Drivers\OEM.SOC_QC899X.MMO_MINIMAL\Touch" Name="touch_power.inf" />
       <DriverPackageFile Path="$(mspackageroot)\MMO\Talkman\$(cputype)\$(buildtype)\Drivers\PLATFORM.SOC_QC899X.8992\Drivers\Graphics" Name="qcdx_ffu8992.inf" />
       <DriverPackageFile Path="$(mspackageroot)\MMO\Talkman\$(cputype)\$(buildtype)\Drivers\PLATFORM.SOC_QC899X.8992\ProvisioningPkgs" Name="qcppmsettings8992.inf" />

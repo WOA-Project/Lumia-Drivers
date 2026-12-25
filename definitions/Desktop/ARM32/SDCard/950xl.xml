@@ -77,6 +77,27 @@
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Audio\ATTS" Name="attsdriver.inf" ID="attsdriver"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Audio\Visa" Name="VisaST.inf" ID="VisaST"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Battery\Origa2Auth" Name="Origa2Auth.inf" ID="Origa2Auth"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Cellular\HidMessageBroker" Name="HidMessageBroker_G1.inf" ID="HidMessageBroker_G1"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Cellular\HidMessageBroker" Name="HidMessageBroker_G2.inf" ID="HidMessageBroker_G2"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Cellular\HidMessageBroker" Name="HidMessageBroker_G3.inf" ID="HidMessageBroker_G3"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Cellular\HidMessageBroker" Name="HidMessageBroker_G4.inf" ID="HidMessageBroker_G4"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Cellular\HidMessageBroker" Name="HidMessageBrokerWinRT_G1_01.inf" ID="HidMessageBrokerWinRT_G1_01"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Cellular\HidMessageBroker" Name="HidMessageBrokerWinRT_G1_02.inf" ID="HidMessageBrokerWinRT_G1_02"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Cellular\HidMessageBroker" Name="HidMessageBrokerWinRT_G1_03.inf" ID="HidMessageBrokerWinRT_G1_03"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Cellular\HidMessageBroker" Name="HidMessageBrokerWinRT_G1_04.inf" ID="HidMessageBrokerWinRT_G1_04"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Cellular\HidMessageBroker" Name="HidMessageBrokerWinRT_G2_01.inf" ID="HidMessageBrokerWinRT_G2_01"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Cellular\HidMessageBroker" Name="HidMessageBrokerWinRT_G2_02.inf" ID="HidMessageBrokerWinRT_G2_02"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Cellular\HidMessageBroker" Name="HidMessageBrokerWinRT_G2_03.inf" ID="HidMessageBrokerWinRT_G2_03"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Cellular\HidMessageBroker" Name="HidMessageBrokerWinRT_G2_04.inf" ID="HidMessageBrokerWinRT_G2_04"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Cellular\HidMessageBroker" Name="HidMessageBrokerWinRT_G3_01.inf" ID="HidMessageBrokerWinRT_G3_01"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Cellular\HidMessageBroker" Name="HidMessageBrokerWinRT_G3_02.inf" ID="HidMessageBrokerWinRT_G3_02"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Cellular\HidMessageBroker" Name="HidMessageBrokerWinRT_G3_03.inf" ID="HidMessageBrokerWinRT_G3_03"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Cellular\HidMessageBroker" Name="HidMessageBrokerWinRT_G3_04.inf" ID="HidMessageBrokerWinRT_G3_04"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Cellular\HidMessageBroker" Name="HidMessageBrokerWinRT_G4_01.inf" ID="HidMessageBrokerWinRT_G4_01"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Cellular\HidMessageBroker" Name="HidMessageBrokerWinRT_G4_02.inf" ID="HidMessageBrokerWinRT_G4_02"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Cellular\HidMessageBroker" Name="HidMessageBrokerWinRT_G4_03.inf" ID="HidMessageBrokerWinRT_G4_03"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Cellular\HidMessageBroker" Name="HidMessageBrokerWinRT_G4_04.inf" ID="HidMessageBrokerWinRT_G4_04"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\GPIO" Name="enogpio-driver.inf" ID="enogpio-driver"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\GPS" Name="ngp_drv.inf" ID="ngp_drv"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\NFC" Name="NXPPN547.inf" ID="NXPPN547"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Drivers\Null" Name="LumiaNull.inf" ID="LumiaNull"/>
@@ -94,7 +115,7 @@
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Libraries" Name="apperso.inf" ID="apperso"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Libraries" Name="mmomssextension8994.inf" ID="mmomssextension8994"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Libraries" Name="npetsec.inf" ID="npetsec"/>
-            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Libraries" Name="RilServiceActivation.inf" ID="RilServiceActivation"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Libraries" Name="wlan_ihv.inf" ID="wlan_ihv"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Services\GPS" Name="ngp_svc.inf" ID="ngp_svc"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Services\NCSd" Name="NcsdSvc.inf" ID="NcsdSvc"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Services\Nlpm" Name="NlpmService.inf" ID="NlpmService"/>
@@ -183,6 +204,7 @@
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.LATE_SOC" Name="qcipa8994.inf" ID="qcipa8994"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.MMO_DESKTOP\Scripts" Name="modemsetup.inf" ID="modemsetup"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.MMO_DESKTOP\Source\Drivers\Cellular\MBB" Name="ModemResources.inf" ID="ModemResources"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.MMO_DESKTOP\Source\Libraries\DesktopShims" Name="desktopshims.inf" ID="desktopshims"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.MMO\Drivers\Audio\AudioExtension" Name="audioextension.inf" ID="audioextension"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.MMO\Drivers\Audio\CalibrationManager" Name="qcadcm_wp8994.inf" ID="qcadcm_wp8994"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.MMO\Drivers\Audio\Device" Name="qcauddev_wp8994.inf" ID="qcauddev_wp8994"/>

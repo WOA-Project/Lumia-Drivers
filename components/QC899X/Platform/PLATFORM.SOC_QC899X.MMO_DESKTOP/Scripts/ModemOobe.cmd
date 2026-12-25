@@ -17,6 +17,28 @@ if %errorlevel%==0 (
     \Windows\OEM\devcon.exe rescan
 )
 
+REM HID message brokers
+call :installRootDeviceOnce hidmessagebroker_g1.inf Root\HidMessageBroker_G1
+call :installRootDeviceOnce hidmessagebroker_g2.inf Root\HidMessageBroker_G2
+call :installRootDeviceOnce hidmessagebroker_g3.inf Root\HidMessageBroker_G3
+call :installRootDeviceOnce hidmessagebroker_g4.inf Root\HidMessageBroker_G4
+
+goto :eof
+
+REM 
+REM Arguments:
+REM 
+REM 1: Driver Inf filename in driver store's file repository
+REM 2: Root device hardware id
+REM 
+:installRootDeviceOnce
+for /f "delims=" %%f in ('dir /b /s \Windows\System32\DriverStore\FileRepository\%1') do call :installRootDeviceIfMissing "%%f" %2
+goto :eof
+
+:installRootDeviceIfMissing
+\Windows\OEM\devcon.exe hwids "%2" | findstr /I /C:"%~n1" > nul
+if "%ERRORLEVEL%"=="0" goto :eof
+\Windows\OEM\devcon.exe install %1 %2
 goto :eof
 
 REM 
