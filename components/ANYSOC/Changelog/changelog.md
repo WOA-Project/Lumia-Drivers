@@ -1,5 +1,5 @@
-﻿## Lumia Drivers BSP - Version 2502.03
-**Released:** 02/01/2025 05:00 PM UTC+1
+﻿## Lumia Drivers BSP - Version 2612.80
+**Released:** 12/25/2026 05:00 PM UTC+1
 
 **Quality:** Preview
 
@@ -46,7 +46,7 @@ ________________________________________________________________________________
 
 Changelog
 
-- x86 GPU Acceleration is now available. DirectX(R) 11 compatible applications compiled for the Intel(R) 386(TM) Architecture can now make use of the Qualcomm Technologies, Incorporated Snapdragon(TM) 810 and Snapdragon(TM) 808 Adreno(TM) 430 and Adreno(TM) 418 Graphics Capabilities.
+- Happy Holidays :)
 
 ____________________________________________________________________________________________________________________________
 
