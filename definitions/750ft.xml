@@ -31,7 +31,15 @@
             <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL_EXTRAS\EMBDeviceMetadata" Name="EMBDeviceMetadata.inf" ID="EMBDeviceMetadata"/>
             <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\AudioCoreExt" Name="AudioCoreExt.inf" ID="AudioCoreExt"/>
             <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\EMB" Name="emb.inf" ID="emb"/>
-            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone" Name="WindowsPhone.inf" ID="WindowsPhone"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\Extension" Name="WindowsPhoneExtension.inf" ID="WindowsPhoneExtension"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\Desktop\PhoneLines" Name="PhoneLines.inf" ID="PhoneLines"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\Mobile\SimContacts" Name="SimContacts.inf" ID="SimContacts"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\Mobile\MessagingMobile" Name="MessagingMobile.inf" ID="MessagingMobile"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\Mobile\MobileProvisioningMobile" Name="MobileProvisioningMobile.inf" ID="MobileProvisioningMobile"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\Mobile\RilAdaptationMobile" Name="RilAdaptationMobile.inf" ID="RilAdaptationMobile"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\Mobile\SimToolkitMobile" Name="SimToolkitMobile.inf" ID="SimToolkitMobile"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\Mobile\VideoTelephonyMobile" Name="VideoTelephonyMobile.inf" ID="VideoTelephonyMobile"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\Mobile\VisualVoicemailMobile" Name="VisualVoicemailMobile.inf" ID="VisualVoicemailMobile"/>
             <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.POST_UPGRADE_ENABLEMENT" Name="postupgrade.inf" ID="postupgrade"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC8909\DEVICE.SOC_QC8909.GUILIN_FOCALTECH\Touch" Name="guilin_FocalTechTouch.inf" ID="guilin_FocalTechTouch"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC8909\DEVICE.SOC_QC8909.GUILIN\Drivers\Audio\ACSP" Name="guilin_qcacsp_wp8994.inf" ID="guilin_qcacsp_wp8994"/>

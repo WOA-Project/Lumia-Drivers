@@ -30,7 +30,20 @@
             <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL_EXTRAS\EMBDeviceMetadata" Name="EMBDeviceMetadata.inf" ID="EMBDeviceMetadata"/>
             <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\AudioCoreExt" Name="AudioCoreExt.inf" ID="AudioCoreExt"/>
             <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\EMB" Name="emb.inf" ID="emb"/>
-            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone" Name="WindowsPhone.inf" ID="WindowsPhone"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\Extension" Name="WindowsPhoneExtension.inf" ID="WindowsPhoneExtension"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\Desktop\CellularApi" Name="CellularApi.inf" ID="CellularApi"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\Desktop\MobileNetworking" Name="MobileNetworking.inf" ID="MobileNetworking"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\Desktop\PhoneLines" Name="PhoneLines.inf" ID="PhoneLines"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\Mobile\SimContacts" Name="SimContacts.inf" ID="SimContacts"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\WCOS\BluetoothPhonebook" Name="BluetoothPhonebook.inf" ID="BluetoothPhonebook"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\WCOS\CallWindow" Name="CallWindow.inf" ID="CallWindow"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\WCOS\Messaging" Name="Messaging.inf" ID="Messaging"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\WCOS\MobileProvisioning" Name="MobileProvisioning.inf" ID="MobileProvisioning"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\WCOS\Rcs" Name="Rcs.inf" ID="Rcs"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\WCOS\RilAdaptation" Name="RilAdaptation.inf" ID="RilAdaptation"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\WCOS\SimToolkit" Name="SimToolkit.inf" ID="SimToolkit"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\WCOS\VideoTelephony" Name="VideoTelephony.inf" ID="VideoTelephony"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone\WCOS\VisualVoicemail" Name="VisualVoicemail.inf" ID="VisualVoicemail"/>
             <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.POST_UPGRADE_ENABLEMENT" Name="postupgrade.inf" ID="postupgrade"/>
             <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.SD_BOOT_ENABLEMENT_HAPANERO" Name="hapanero_dsdt_test_sd_boot_update.inf" ID="hapanero_dsdt_test_sd_boot_update"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Device\DEVICE.SOC_QC899X.HAPANERO\Drivers\Audio\ACSP" Name="hapanero_qcacsp_wp8994.inf" ID="hapanero_qcacsp_wp8994"/>
@@ -110,6 +123,7 @@
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Services\Nlpm" Name="oempanelextension.inf" ID="oempanelextension"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Settings" Name="disablehiberboot.inf" ID="disablehiberboot"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Settings" Name="disablereservedstorage.inf" ID="disablereservedstorage"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\OEM\OEM.SOC_QC899X.MMO\Source\Settings" Name="functionoverrides.inf" ID="functionoverrides"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.8994_MINIMAL\Drivers\SOC\PowerManagement" Name="QCPEP8994.inf" ID="QCPEP8994"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.8994\ProvisioningPkgs" Name="qcppmsettings8994.inf" ID="qcppmsettings8994"/>
             <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_MINIMAL\Drivers\HALs" Name="halextqctimer8994.inf" ID="halextqctimer8994"/>
